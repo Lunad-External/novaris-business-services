@@ -23,7 +23,10 @@ body{margin:0;background:#ffffff}
 .nv-browse:hover{background:#f5b818 !important}
 .nv-hactions a:hover{background:#fafaf8}
 .nv-hicon:hover{color:#d14143 !important}
-@media (max-width: 720px){.nv-strip-right{display:none !important}.nv-strip li:nth-child(n+2){display:none !important}.nv-browse{padding:0 14px !important;font-size:13px !important}.nv-hsub{display:none}.nv-hactions{width:100%;justify-content:space-between;gap:4px !important}.nv-hactions>a{padding:0 !important;gap:8px !important}.nv-hactions>a>span:first-child{width:40px !important;height:40px !important}.nv-hactions>a>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nv-hactions{flex-wrap:nowrap !important;justify-content:flex-start !important}.nv-hactions>nav{margin-left:auto}.nv-hicon{min-width:52px !important;font-size:12px !important}}
+.nv-ccard-body>:not(h2){grid-column:1 / -1;justify-self:start}
+.nv-ccard-body>:not(h2){align-self:start}
+.nv-ccard-body>.nv-cact{align-self:end}
+@media (max-width: 720px){.nv-strip-right{display:none !important}.nv-strip li:nth-child(n+2){display:none !important}.nv-browse{padding:0 14px !important;font-size:13px !important}.nv-hsub{display:none}.nv-hactions{width:100%;justify-content:space-between;gap:4px !important}.nv-hactions>a{padding:0 !important;gap:8px !important}.nv-hactions>a>span:first-child{width:40px !important;height:40px !important}.nv-hactions>a>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nv-hactions{flex-wrap:nowrap !important;justify-content:flex-start !important}.nv-hicon{min-width:52px !important;font-size:12px !important}}
 .nv-wa{transition:transform .15s ease, box-shadow .15s ease}
 .nv-wa:hover{transform:scale(1.06);box-shadow:0 10px 28px rgba(0,0,0,.28) !important}
 a{color:#141414}a:hover{color:#d14143}
@@ -45,6 +48,7 @@ a{color:#141414}a:hover{color:#d14143}
 @media (max-width: 600px){.nv-legal{flex-direction:column !important;white-space:normal !important;text-align:center;gap:6px !important;font-size:13px !important}.nv-legal-sep{display:none}}
 @media (prefers-reduced-motion: reduce){.nv-btn,.nv-card,.nv-plus,.nv-wa{transition:none}.nv-wa:hover{transform:none}}
 </style>
+<style>[hidden]{display:none !important}</style>
 </head>
 <body>
 <div id="site-top" style="width: 100%; min-height: 100vh; background: #ffffff; color: #141414; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
@@ -69,7 +73,7 @@ a{color:#141414}a:hover{color:#d14143}
 <span style="font-size: 12px; color: #555555; letter-spacing: 0.02em">Modern Business Services</span>
 </span>
 </a>
-<form role="search" class="nv-hsearch" action="products.html" style="flex: 1 1 320px; min-width: 0; display: flex; height: 48px; border: 2px solid #141414; border-radius: 8px; overflow: hidden">
+<form role="search" class="nv-hsearch" action="products.html" style="flex: 1 1 360px; min-width: 0; display: flex; height: 48px; border: 2px solid #141414; border-radius: 8px; overflow: hidden">
 <label style="flex: 1 1 auto; min-width: 0; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search for products</span><input type="search" name="q" value="" placeholder="Search for products" style="flex: 1 1 auto; min-width: 0; border: 0; padding: 0 16px; font: inherit; font-size: 16px; outline: none; background: #ffffff"></label>
 <button type="submit" aria-label="Search" style="flex: none; width: 60px; border: 0; background: #fdc73f; color: #141414; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
 </form>
@@ -82,19 +86,20 @@ a{color:#141414}a:hover{color:#d14143}
 <span style="width: 44px; height: 44px; border-radius: 8px; background: #e7f6ed; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4.5C9.6 4.5 4.5 9.5 4.5 15.8c0 2.2.6 4.3 1.8 6.1L4.6 27.5l5.8-1.6c1.7.9 3.6 1.4 5.6 1.4 6.4 0 11.5-5 11.5-11.3S22.4 4.5 16 4.5z" stroke="#1e9e57" stroke-width="2.4" stroke-linejoin="round"></path><path d="M12.2 10.6c.4 0 .7.1.9.6l1 2.4c.1.3 0 .6-.2.9l-.8.9c.8 1.6 2.1 2.9 3.8 3.8l.9-.9c.3-.3.6-.3.9-.2l2.4 1c.4.2.6.5.6.9 0 1.5-1.3 2.6-2.8 2.4-4.2-.6-7.6-3.9-8.2-8.1-.2-1.5.9-2.7 2.5-2.7z" fill="#1e9e57"></path></svg></span>
 <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px">WhatsApp</span><span class="nv-hsub" style="font-size: 13px; color: #555555">+966 53 434 8168</span></span>
 </a>
-<nav aria-label="Main" style="display: flex; align-items: center; gap: 4px"><a href="about.html" class="nv-hicon" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 4px 6px; text-decoration: none; color: #141414; font-size: 13px; font-weight: 600; border-bottom: 2px solid transparent; "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>About Us</a><a href="contact.html" class="nv-hicon" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 4px 6px; text-decoration: none; color: #141414; font-size: 13px; font-weight: 600; border-bottom: 2px solid transparent; "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Contact Us</a></nav>
 </div>
 </div>
 <div style="background: #141414">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: stretch; gap: 16px">
-<a href="products.html" class="nv-browse" style="flex: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; background: #fdc73f; color: #141414; text-decoration: none; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Browse Products</a>
-<nav aria-label="Product categories" class="nv-catbar" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap">
+<nav aria-label="Main" class="nv-catbar" style="flex: 1 1 auto; min-width: 0; margin-left: -12px; display: flex; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap">
 <a href="products.html?cat=Tiling" class="nv-cat">Tiling</a>
 <a href="products.html?cat=Construction+Chemicals" class="nv-cat">Construction Chemicals</a>
 <a href="products.html?cat=Paints+%26+Coatings" class="nv-cat">Paints &amp; Coatings</a>
 <a href="products.html?cat=Gypsum+%26+Drywall" class="nv-cat">Gypsum &amp; Drywall</a>
 <a href="products.html?cat=Plumbing+%26+Electrical" class="nv-cat">Plumbing &amp; Electrical</a>
 <a href="products.html?cat=Tools+%26+Safety" class="nv-cat">Tools &amp; Safety</a>
+<span aria-hidden="true" style="flex: 1 1 auto; min-width: 16px"></span>
+<a href="about.html" class="nv-cat" style="">About Us</a>
+<a href="contact.html" class="nv-cat" style="">Contact Us</a>
 </nav>
 </div>
 </div>
