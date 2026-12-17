@@ -41,7 +41,7 @@
         t.setAttribute('style', active ? on : off);
       });
       if (count) count.textContent = shown + (shown === 1 ? ' product' : ' products');
-      if (empty) empty.hidden = shown !== 0;
+      if (empty) { empty.hidden = shown !== 0; empty.style.display = shown !== 0 ? 'none' : 'flex'; }
     };
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
