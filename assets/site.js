@@ -25,6 +25,7 @@
     var params = new URLSearchParams(window.location.search);
     var cat = params.get('cat') || 'All';
     if (!tabs.some(function (t) { return t.getAttribute('data-cat') === cat; })) cat = 'All';
+    if (search && params.get('q')) search.value = params.get('q');
 
     var update = function () {
       var q = (search && search.value || '').trim().toLowerCase();
