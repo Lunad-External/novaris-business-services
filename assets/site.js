@@ -11,49 +11,70 @@
     if (mq.addEventListener) mq.addEventListener('change', apply);
   }
 
-  // Product list: category tabs + search
+  // Header dropdowns (Product Categories, Brands)
+  var dds = Array.prototype.slice.call(document.querySelectorAll('[data-dd]')).map(function (btn) {
+    return { btn: btn, panel: document.getElementById(btn.getAttribute('data-dd')) };
+  }).filter(function (d) { return d.panel; });
+  var canHover = function () { return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); };
+  var setOpen = function (d, open) {
+    d.panel.hidden = !open;
+    d.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var svg = d.btn.querySelector('svg'); if (svg) svg.style.transform = open ? 'rotate(180deg)' : '';
+  };
+  dds.forEach(function (d) {
+    d.btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = canHover() ? true : d.panel.hidden;
+      dds.forEach(function (o) { setOpen(o, false); });
+      setOpen(d, open);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    dds.forEach(function (d) { if (!d.panel.hidden && !d.panel.contains(e.target)) setOpen(d, false); });
+  });
+  dds.forEach(function (d) {
+    var wrap = d.btn.parentNode;
+    wrap.addEventListener('mouseenter', function () {
+      if (!canHover()) return;
+      dds.forEach(function (o) { if (o !== d) setOpen(o, false); });
+      setOpen(d, true);
+    });
+    wrap.addEventListener('mouseleave', function () { if (canHover()) setOpen(d, false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dds.forEach(function (d) { if (!d.panel.hidden) { setOpen(d, false); d.btn.focus(); } });
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  // Old ?cat= links on products.html go to the category page
+  var catPages = { 'Tiling': 'tiling', 'Construction Chemicals': 'construction-chemicals', 'Paints & Coatings': 'paints-coatings',
+    'Gypsum & Drywall': 'gypsum-drywall', 'Plumbing & Electrical': 'plumbing-electrical', 'Tools & Safety': 'tools-safety' };
+  if (params.get('cat') && catPages[params.get('cat')] && /products\.html$/.test(window.location.pathname)) {
+    window.location.replace('products/' + catPages[params.get('cat')] + '/');
+    return;
+  }
+
+  // Product lists: search
   var cards = Array.prototype.slice.call(document.querySelectorAll('.nv-pcard'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.nv-tab'));
-  if (cards.length && tabs.length) {
-    var search = document.getElementById('nv-search');
+  var search = document.getElementById('nv-search');
+  if (cards.length && search) {
     var count = document.getElementById('nv-count');
     var empty = document.getElementById('nv-empty');
     var clear = document.getElementById('nv-clear');
-    var base = 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ';
-    var on = base + 'background: #141414; color: #ffffff; border: 1px solid #141414';
-    var off = base + 'background: #ffffff; color: #141414; border: 1px solid #d4d4d4';
-    var params = new URLSearchParams(window.location.search);
-    var cat = params.get('cat') || 'All';
-    if (!tabs.some(function (t) { return t.getAttribute('data-cat') === cat; })) cat = 'All';
-    if (search && params.get('q')) search.value = params.get('q');
-
+    if (params.get('q')) search.value = params.get('q');
     var update = function () {
-      var q = (search && search.value || '').trim().toLowerCase();
+      var q = (search.value || '').trim().toLowerCase();
       var shown = 0;
       cards.forEach(function (c) {
-        var ok = (cat === 'All' || c.getAttribute('data-cat') === cat) && (!q || c.getAttribute('data-q').indexOf(q) !== -1);
+        var ok = !q || c.getAttribute('data-q').indexOf(q) !== -1;
         c.style.display = ok ? '' : 'none';
         if (ok) shown++;
-      });
-      tabs.forEach(function (t) {
-        var active = t.getAttribute('data-cat') === cat;
-        t.setAttribute('aria-pressed', active ? 'true' : 'false');
-        t.setAttribute('style', active ? on : off);
       });
       if (count) count.textContent = shown + (shown === 1 ? ' product' : ' products');
       if (empty) { empty.hidden = shown !== 0; empty.style.display = shown !== 0 ? 'none' : 'flex'; }
     };
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        cat = t.getAttribute('data-cat');
-        var u = new URL(window.location.href);
-        if (cat === 'All') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
-        window.history.replaceState(null, '', u);
-        update();
-      });
-    });
-    if (search) search.addEventListener('input', update);
-    if (clear) clear.addEventListener('click', function () { if (search) search.value = ''; cat = 'All'; update(); });
+    search.addEventListener('input', update);
+    if (clear) clear.addEventListener('click', function () { search.value = ''; update(); });
     update();
   }
 
