@@ -93,7 +93,7 @@
       thanks.setAttribute('role', 'status');
       thanks.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:24px 0';
       thanks.innerHTML = '<h3 style="margin:0;font-family:Inter,system-ui,sans-serif;font-size:24px">Thank you — your enquiry is ready to send</h3>' +
-        '<p style="margin:0;color:#555">We opened WhatsApp with your details. Press send there and a Novaris product specialist will reply shortly.</p>';
+        '<p style="margin:0;color:#555">We opened WhatsApp with your details. Press send there and a Novairis product specialist will reply shortly.</p>';
       form.replaceWith(thanks);
     });
   });
